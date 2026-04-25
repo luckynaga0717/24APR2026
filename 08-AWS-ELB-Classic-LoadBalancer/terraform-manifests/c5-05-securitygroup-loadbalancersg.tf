@@ -2,7 +2,7 @@
 module "loadbalancer_sg" {
   source  = "terraform-aws-modules/security-group/aws"
   #version = "3.18.0"
-  version = "5.1.0"
+  version = "5.3.1"
 
   name = "loadbalancer-sg"
   description = "Security Group with HTTP open for entire Internet (IPv4 CIDR), egress ports are all world open"
@@ -14,7 +14,7 @@ module "loadbalancer_sg" {
   egress_rules = ["all-all"]
   tags = local.common_tags
 
-  # Open to CIDRs blocks (rule or from_port+to_port+protocol+description)
+# Open to CIDRs blocks (rule or from_port+to_port+protocol+description)
   ingress_with_cidr_blocks = [
     {
       from_port   = 81
@@ -25,5 +25,6 @@ module "loadbalancer_sg" {
     },
   ]
 }
+  
 
 
