@@ -5,7 +5,7 @@ module "ec2_private_app1" {
   source  = "terraform-aws-modules/ec2-instance/aws"
   #version = "2.17.0"
   #version = "5.6.0"  
-  version = "6.0.2"  
+  version = "6.4.0"  
   # insert the 10 required variables here
   name                   = "${var.environment}-app1"
   ami                    = data.aws_ami.amzlinux2.id
